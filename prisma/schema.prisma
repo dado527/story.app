@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Project {
+  id        String   @id @default(uuid())
+  title     String
+  duration  Int      // minutes
+  theme     String?
+  premise   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  acts      Act[]
+  scenes    Scene[]
+  characters Character[]
+}
+model Act {
+  id        String  @id @default(uuid())
+  index     Int
+  label     String?
+  summary   String?
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+}
+model Scene {
+  id        String  @id @default(uuid())
+  index     Int
+  actIndex  Int
+  startMin  Int
+  endMin    Int
+  slugline  String?
+  summary   String?
+  protagonist String?
+  objective String?
+  conflict  String?
+  obstacle  String?
+  stakesExternal String?
+  stakesInternal String?
+  stakesPhilosophical String?
+  outcome   String?
+  change    String?
+  subtext   String?
+  causalityPrev String?
+  leadsToNext String?
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+}
+model Character {
+  id        String  @id @default(uuid())
+  name      String
+  role      String?
+  age       Int?
+  flaw      String?
+  desire    String?
+  fear      String?
+  need      String?
+  backstory String?
+  wound     String?
+  lieBelieved String?
+  arcStart  String?
+  arcMid    String?
+  arcEnd    String?
+  voiceNotes String?
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+}

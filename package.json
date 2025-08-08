@@ -1,0 +1,28 @@
+{
+  "name": "story-app-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:push": "prisma db push",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "zustand": "4.5.2",
+    "@prisma/client": "5.16.1",
+    "prisma": "5.16.1",
+    "uuid": "9.0.1"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "@types/react": "18.2.61",
+    "@types/node": "20.12.13"
+  }
+}
